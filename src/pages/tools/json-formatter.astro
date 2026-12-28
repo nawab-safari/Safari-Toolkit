@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import JsonFormatter from '../../components/tools/JsonFormatter';
+
+const howToUse = [
+  'Paste your raw or messy JSON into the Input JSON box.',
+  'Tap Format (2 spaces) or Format (4 spaces) to make it easy to read, or Minify to shrink it to one line.',
+  'If there is a syntax error, read the message to spot the problem, fix it, and format again.',
+  'Tap Copy or Download to save your clean JSON.',
+];
+
+const faq = [
+  {
+    question: 'Why does it say Invalid JSON?',
+    answer: 'Common causes are a trailing comma after the last item, single quotes instead of double quotes, or a missing closing bracket.',
+  },
+  {
+    question: 'When should I use Minify?',
+    answer: 'Minify removes extra spaces and line breaks so your JSON file is smaller and faster to send over the network.',
+  },
+  {
+    question: 'Is it safe to paste API responses here?',
+    answer: 'Yes. All parsing and formatting happens locally in your browser—nothing is sent to a server.',
+  },
+];
+---
+
+<ToolLayout slug="json-formatter" howToUse={howToUse} faq={faq}>
+  <JsonFormatter client:load />
+</ToolLayout>

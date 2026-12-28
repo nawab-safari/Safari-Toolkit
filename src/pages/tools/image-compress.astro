@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ImageCompress from '../../components/tools/ImageCompress';
+
+const howToUse = [
+  'Tap the box above to choose an image, or drag and drop one from your computer.',
+  'Slide Quality left for a smaller file or right for sharper detail.',
+  'Choose JPG for maximum compatibility or WebP for the smallest size.',
+  'Check the before-and-after file size, then tap Download image.',
+];
+
+const faq = [
+  {
+    question: 'Are my photos uploaded to a server?',
+    answer: 'Never. All compression happens right inside your browser on your own device.',
+  },
+  {
+    question: 'What quality setting should I pick?',
+    answer: '70% to 80% usually shrinks the file size dramatically while keeping photos looking crisp.',
+  },
+  {
+    question: 'Why did my compressed file get slightly larger?',
+    answer: 'Some very small or already-compressed images may grow at high quality settings. Try lowering the slider or switching to WebP.',
+  },
+];
+---
+
+<ToolLayout slug="image-compress" howToUse={howToUse} faq={faq}>
+  <ImageCompress client:load />
+</ToolLayout>

@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import SpeedTest from '../../components/tools/SpeedTest';
+
+const howToUse = ['Tap Start speed test to measure approximate latency and download speed against the current host.'];
+const faq = [{ question: 'Is this as accurate as a multi-server speed test?', answer: 'It gives a quick local estimate. For multi-region throughput testing on production, pair it with @cloudflare/speedtest.' }];
+---
+<ToolLayout slug="speed-test" howToUse={howToUse} faq={faq}>
+  <SpeedTest client:load />
+</ToolLayout>

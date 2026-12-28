@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ZakatCalculator from '../../components/tools/ZakatCalculator';
+
+const howToUse = ['Select the Silver or Gold Nisab standard and update the per-gram price to match your local market.', 'Enter your cash, gold/silver, investments, and debts.', 'Your net zakatable wealth and 2.5% Zakat due update instantly.'];
+const faq = [{ question: 'Where do the default Nisab values come from?', answer: 'They are stored in src/config/zakat.ts (87.48g gold / 612.36g silver) with the last-updated date shown on the page.' }];
+---
+<ToolLayout slug="zakat-calculator" howToUse={howToUse} faq={faq}>
+  <ZakatCalculator client:load />
+</ToolLayout>

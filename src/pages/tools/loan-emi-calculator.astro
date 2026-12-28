@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import LoanEmiCalculator from '../../components/tools/LoanEmiCalculator';
+
+const howToUse = ['Enter the loan amount, annual interest rate, and term in months.', 'See your estimated monthly EMI, total interest, and total repayment.'];
+const faq = [{ question: 'Does this include bank fees or taxes?', answer: 'No. It uses the standard reducing-balance EMI formula without extra fees.' }];
+---
+<ToolLayout slug="loan-emi-calculator" howToUse={howToUse} faq={faq}>
+  <LoanEmiCalculator client:load />
+</ToolLayout>

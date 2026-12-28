@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import VideoTrimmer from '../../components/tools/VideoTrimmer';
+
+const howToUse = [
+  'Choose a video file from your device.',
+  'Enter the Start and End times in seconds for the clip you want to keep.',
+  'Tap Trim video and wait while the selected section is captured, then tap Download WebM.',
+];
+
+const faq = [
+  {
+    question: 'Is my video kept private?',
+    answer: 'Yes. Trimming happens locally in your browser via MediaRecorder with zero uploads.',
+  },
+  {
+    question: 'Can I trim long videos?',
+    answer: 'It works best for short clips since the selected section is recorded in real time inside your browser.',
+  },
+];
+---
+
+<ToolLayout slug="video-trimmer" howToUse={howToUse} faq={faq}>
+  <VideoTrimmer client:load />
+</ToolLayout>

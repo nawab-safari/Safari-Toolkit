@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import QrGenerator from '../../components/tools/QrGenerator';
+
+const howToUse = [
+  'Choose what you want to share: Link, Text, WiFi, or WhatsApp.',
+  'Fill in the details (for example, your website address or WiFi name and password).',
+  'Your QR code appears right away—test it by pointing your phone camera at the screen.',
+  'Tap Download PNG to save it, or Copy data to copy the underlying text.',
+];
+
+const faq = [
+  {
+    question: 'Do these QR codes ever expire?',
+    answer: 'No. Your data is stored directly inside the QR code image itself, so it works forever with no account needed.',
+  },
+  {
+    question: 'Is it safe to make a WiFi QR code here?',
+    answer: 'Yes. Your WiFi password never leaves your browser or gets sent to any server.',
+  },
+  {
+    question: 'How should I enter a WhatsApp phone number?',
+    answer: 'Include your country code with digits only, without spaces or plus signs (for example: 923001234567).',
+  },
+];
+---
+
+<ToolLayout slug="qr-generator" howToUse={howToUse} faq={faq}>
+  <QrGenerator client:load />
+</ToolLayout>

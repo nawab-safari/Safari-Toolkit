@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import GpaCalculator from '../../components/tools/GpaCalculator';
+
+const howToUse = ['Add your courses, credit hours, and letter grades.', 'Your weighted GPA on a 4.0 scale updates automatically.'];
+const faq = [{ question: 'Which grading scale is used?', answer: 'The standard 4.0 scale (A=4.0, A-=3.7, B+=3.3, B=3.0, C=2.0, D=1.0, F=0.0).' }];
+---
+<ToolLayout slug="gpa-calculator" howToUse={howToUse} faq={faq}>
+  <GpaCalculator client:load />
+</ToolLayout>

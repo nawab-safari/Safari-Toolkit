@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import PercentageCalculator from '../../components/tools/PercentageCalculator';
+
+const howToUse = ['Enter your numbers in either card.', 'Results update instantly as you type.'];
+const faq = [{ question: 'Can I calculate percentage increase and decrease?', answer: 'Yes. Use the second card to enter your original and new values.' }];
+---
+<ToolLayout slug="percentage-calculator" howToUse={howToUse} faq={faq}>
+  <PercentageCalculator client:load />
+</ToolLayout>

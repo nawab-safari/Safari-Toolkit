@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import AgeCalculator from '../../components/tools/AgeCalculator';
+
+const howToUse = ['Pick your date of birth.', 'View your exact age in years, months, days, and total days immediately.'];
+const faq = [{ question: 'Is my birthday saved?', answer: 'No. Calculations happen locally in your browser.' }];
+---
+<ToolLayout slug="age-calculator" howToUse={howToUse} faq={faq}>
+  <AgeCalculator client:load />
+</ToolLayout>

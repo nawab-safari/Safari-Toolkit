@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import PdfSplit from '../../components/tools/PdfSplit';
+
+const howToUse = [
+  'Choose a PDF file from your device.',
+  'Type the pages you want to keep using numbers and dashes (for example: 1-3, 5).',
+  'Tap Extract pages, then tap Download PDF to save your new document.',
+];
+
+const faq = [
+  {
+    question: 'How do I extract just one page?',
+    answer: 'Just enter that page number, such as 4, and tap Extract pages.',
+  },
+  {
+    question: 'Does this modify my original PDF file?',
+    answer: 'No. Your original file stays untouched—this tool creates and downloads a brand-new copy.',
+  },
+  {
+    question: 'Is there any upload or file limit?',
+    answer: 'Nothing is uploaded. Very large PDFs depend only on your device’s available memory.',
+  },
+];
+---
+
+<ToolLayout slug="pdf-split" howToUse={howToUse} faq={faq}>
+  <PdfSplit client:load />
+</ToolLayout>

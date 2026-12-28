@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import PdfToWord from '../../components/tools/PdfToWord';
+
+const howToUse = [
+  'Choose a text-based PDF file from your device.',
+  'Wait while PDF.js extracts text from each page.',
+  'Copy the extracted text or tap Download .doc to open it in Microsoft Word or Google Docs.',
+];
+
+const faq = [
+  {
+    question: 'Will tables and exact page layouts match 100%?',
+    answer: 'No. Pure client-side extraction focuses on selectable text; complex layouts and tables may need quick cleanup after opening.',
+  },
+  {
+    question: 'Does it work on scanned image PDFs?',
+    answer: 'Not directly. For scanned pages, convert them to images first and use the Image to Text (OCR) tool.',
+  },
+];
+---
+
+<ToolLayout slug="pdf-to-word" howToUse={howToUse} faq={faq}>
+  <PdfToWord client:load />
+</ToolLayout>

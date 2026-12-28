@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import HashGenerator from '../../components/tools/HashGenerator';
+
+const howToUse = [
+  'Type or paste any text into the Text to hash box.',
+  'SHA-1, SHA-256, SHA-384, and SHA-512 hashes are calculated instantly below.',
+  'Tap Copy next to any single hash, or use Copy all / Download to save them all.',
+];
+
+const faq = [
+  {
+    question: 'Can a hash be reversed back into the original text?',
+    answer: 'No. Cryptographic hashes are one-way fingerprints. You cannot decode a hash back into the input text.',
+  },
+  {
+    question: 'Which hash algorithm should I use?',
+    answer: 'For general integrity checks and modern apps, SHA-256 or SHA-512 are recommended over SHA-1.',
+  },
+  {
+    question: 'Where is the hashing performed?',
+    answer: 'It uses your browser’s built-in Web Crypto API locally on your device.',
+  },
+];
+---
+
+<ToolLayout slug="hash-generator" howToUse={howToUse} faq={faq}>
+  <HashGenerator client:load />
+</ToolLayout>

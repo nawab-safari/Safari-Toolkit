@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ImageToText from '../../components/tools/ImageToText';
+
+const howToUse = [
+  'Choose a clear photo or screenshot containing printed text.',
+  'Wait while Tesseract.js loads and reads the text (first use may download the English language pack).',
+  'Tap Copy or Download .txt to save your extracted text.',
+];
+
+const faq = [
+  {
+    question: 'Are my images uploaded to an OCR server?',
+    answer: 'No. Tesseract.js runs OCR completely inside your browser on your own device.',
+  },
+  {
+    question: 'What kind of images work best?',
+    answer: 'Sharp, well-lit screenshots and flat printed pages with dark text on a light background.',
+  },
+];
+---
+
+<ToolLayout slug="image-to-text" howToUse={howToUse} faq={faq}>
+  <ImageToText client:load />
+</ToolLayout>

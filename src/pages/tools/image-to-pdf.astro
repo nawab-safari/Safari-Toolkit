@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ImageToPdf from '../../components/tools/ImageToPdf';
+
+const howToUse = [
+  'Tap the box above to select one or more JPG, PNG, or WebP images.',
+  'Tap Create PDF and wait for the progress bar to complete.',
+  'Tap Download PDF to save your new document.',
+];
+
+const faq = [
+  {
+    question: 'How are the pages sized?',
+    answer: 'Each PDF page automatically matches the exact dimensions of its image so nothing gets cropped or stretched.',
+  },
+  {
+    question: 'Are WebP images supported?',
+    answer: 'Yes. WebP images are automatically converted to PNG inside your browser before being added to the PDF.',
+  },
+  {
+    question: 'Are my photos kept private?',
+    answer: 'Yes. Everything runs locally on your device with zero uploads.',
+  },
+];
+---
+
+<ToolLayout slug="image-to-pdf" howToUse={howToUse} faq={faq}>
+  <ImageToPdf client:load />
+</ToolLayout>

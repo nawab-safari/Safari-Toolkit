@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import MatricInterCalculator from '../../components/tools/MatricInterCalculator';
+
+const howToUse = ['Enter your obtained marks and total marks (for example, 1100 or 1200).', 'View your percentage and estimated board grade instantly.'];
+const faq = [{ question: 'Which grade scale is used?', answer: 'Standard Pakistan board bands: A+ (80%+), A (70%+), B (60%+), C (50%+), D (40%+), E (33%+).' }];
+---
+<ToolLayout slug="matric-inter-percentage" howToUse={howToUse} faq={faq}>
+  <MatricInterCalculator client:load />
+</ToolLayout>

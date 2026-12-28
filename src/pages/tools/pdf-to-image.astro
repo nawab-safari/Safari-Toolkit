@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import PdfToImage from '../../components/tools/PdfToImage';
+
+const howToUse = [
+  'Choose a PDF file from your device.',
+  'Select PNG (sharpest for text) or JPG (smaller file size).',
+  'Tap Convert and watch the progress bar as each page is rendered.',
+  'Tap Save next to any page you want to download.',
+];
+
+const faq = [
+  {
+    question: 'Does this use a background worker?',
+    answer: 'Yes. PDF rendering uses PDF.js with its Web Worker so the browser stays responsive while converting pages.',
+  },
+  {
+    question: 'Are my PDF files uploaded anywhere?',
+    answer: 'Never. The PDF.js library is lazy-loaded only when you click Convert, and all processing happens on your device.',
+  },
+  {
+    question: 'What if my PDF has many pages?',
+    answer: 'Pages render one by one with a live progress bar so you can see exactly how far along the conversion is.',
+  },
+];
+---
+
+<ToolLayout slug="pdf-to-image" howToUse={howToUse} faq={faq}>
+  <PdfToImage client:load />
+</ToolLayout>

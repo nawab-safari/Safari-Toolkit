@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import DnsLookup from '../../components/tools/DnsLookup';
+
+const howToUse = ['Enter a domain name like example.com and choose a record type (A, AAAA, MX, TXT, CNAME, NS).', 'Tap Lookup to query DNS records via the rate-limited serverless function /api/dns-lookup.'];
+const faq = [{ question: 'Why use a serverless function for DNS lookup?', answer: 'Browsers cannot send raw DNS queries directly, so api/dns-lookup.ts resolves them safely on the server.' }];
+---
+<ToolLayout slug="dns-lookup" howToUse={howToUse} faq={faq}>
+  <DnsLookup client:load />
+</ToolLayout>

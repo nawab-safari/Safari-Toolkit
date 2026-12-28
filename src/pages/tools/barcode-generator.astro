@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import BarcodeGenerator from '../../components/tools/BarcodeGenerator';
+
+const howToUse = [
+  'Pick a barcode format that matches your needs (CODE128 works for most letters and numbers).',
+  'Type the value you want to turn into a barcode.',
+  'Check the live preview—if the number length is wrong for EAN-13 or UPC, you will see a helpful hint.',
+  'Tap Download SVG for a sharp, printable barcode file.',
+];
+
+const faq = [
+  {
+    question: 'Which barcode format should I choose?',
+    answer: 'Use CODE128 if you want letters and numbers of any length. Use EAN-13 or UPC only for retail product codes.',
+  },
+  {
+    question: 'Why does EAN-13 reject my text?',
+    answer: 'EAN-13 accepts only 12 or 13 numeric digits. Remove any letters or spaces, or switch to CODE128.',
+  },
+  {
+    question: 'Why download as SVG?',
+    answer: 'SVG files stay razor-sharp at any size, making them ideal for labels and printing.',
+  },
+];
+---
+
+<ToolLayout slug="barcode-generator" howToUse={howToUse} faq={faq}>
+  <BarcodeGenerator client:load />
+</ToolLayout>

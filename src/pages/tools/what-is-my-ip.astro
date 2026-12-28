@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import WhatIsMyIp from '../../components/tools/WhatIsMyIp';
+
+const howToUse = ['Your public IP is fetched automatically from /api/my-ip when deployed on a serverless host.', 'Tap Copy IP to copy it or Refresh to check again.'];
+const faq = [{ question: 'Is my IP logged or sold?', answer: 'No. The serverless endpoint only echoes your request IP with basic rate limiting.' }];
+---
+<ToolLayout slug="what-is-my-ip" howToUse={howToUse} faq={faq}>
+  <WhatIsMyIp client:load />
+</ToolLayout>

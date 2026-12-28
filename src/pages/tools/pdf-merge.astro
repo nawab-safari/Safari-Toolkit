@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import PdfMerge from '../../components/tools/PdfMerge';
+
+const howToUse = [
+  'Tap the box above and choose 2 or more PDF files from your device.',
+  'Check the list order—files are combined in the order shown.',
+  'Tap Merge PDFs and watch the progress bar until it reaches 100%.',
+  'Tap Download merged PDF to save the single combined file.',
+];
+
+const faq = [
+  {
+    question: 'Are my PDFs uploaded to a server?',
+    answer: 'No. The PDF engine is loaded directly into your browser and all merging happens locally on your device.',
+  },
+  {
+    question: 'Can I merge password-protected PDFs?',
+    answer: 'No. Please unlock password-protected PDFs before merging them.',
+  },
+  {
+    question: 'Will my page quality be reduced?',
+    answer: 'No. Pages are copied directly without re-compressing text or images.',
+  },
+];
+---
+
+<ToolLayout slug="pdf-merge" howToUse={howToUse} faq={faq}>
+  <PdfMerge client:load />
+</ToolLayout>

@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import WordToPdf from '../../components/tools/WordToPdf';
+
+const howToUse = [
+  'Optionally enter a title for your document.',
+  'Paste your text from Word, Google Docs, or Notes into the text box.',
+  'Tap Download PDF to generate and save a cleanly paginated PDF file.',
+];
+
+const faq = [
+  {
+    question: 'Are my documents uploaded?',
+    answer: 'No. The PDF is built entirely inside your browser using pdf-lib.',
+  },
+  {
+    question: 'Are complex Word styles preserved?',
+    answer: 'This tool converts plain text into a clean PDF locally without sending files to a server.',
+  },
+];
+---
+
+<ToolLayout slug="word-to-pdf" howToUse={howToUse} faq={faq}>
+  <WordToPdf client:load />
+</ToolLayout>

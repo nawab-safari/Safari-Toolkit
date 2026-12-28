@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import UnitConverter from '../../components/tools/UnitConverter';
+
+const howToUse = ['Select a conversion type.', 'Enter a value to see the converted result immediately.'];
+const faq = [{ question: 'Are conversions run offline?', answer: 'Yes. Everything runs locally in your browser.' }];
+---
+<ToolLayout slug="unit-converter" howToUse={howToUse} faq={faq}>
+  <UnitConverter client:load />
+</ToolLayout>

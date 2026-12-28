@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Mp4ToMp3 from '../../components/tools/Mp4ToMp3';
+
+const howToUse = [
+  'Choose an MP4 or other browser-supported video file from your device.',
+  'Wait while the Web Audio API extracts the audio track locally.',
+  'Tap Download audio (.wav) to save the extracted sound.',
+];
+
+const faq = [
+  {
+    question: 'Why does it download as .wav instead of .mp3?',
+    answer: 'Browsers natively encode WAV cleanly without heavy external codecs or server uploads. You can use the file directly in most players and editors.',
+  },
+  {
+    question: 'Is my video uploaded anywhere?',
+    answer: 'Never. Decoding runs locally inside your browser.',
+  },
+];
+---
+
+<ToolLayout slug="mp4-to-mp3" howToUse={howToUse} faq={faq}>
+  <Mp4ToMp3 client:load />
+</ToolLayout>

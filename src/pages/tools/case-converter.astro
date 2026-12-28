@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import CaseConverter from '../../components/tools/CaseConverter';
+
+const howToUse = [
+  'Type your text into the box, or tap Paste to bring it in from your clipboard.',
+  'Tap any style button such as UPPERCASE, lowercase, Title Case, or Sentence case.',
+  'When you like how it looks, tap Copy or Download to save it.',
+];
+
+const faq = [
+  {
+    question: 'What is the difference between Title Case and Sentence case?',
+    answer: 'Title Case capitalizes the first letter of every word. Sentence case only capitalizes the first letter of each sentence.',
+  },
+  {
+    question: 'Can I convert developer naming styles like camelCase or snake_case?',
+    answer: 'Yes. The camelCase, snake_case, and kebab-case buttons convert spaces, dashes, and underscores automatically.',
+  },
+  {
+    question: 'Is there a character limit?',
+    answer: 'No strict limit—everything runs locally in your browser so even long articles convert instantly.',
+  },
+];
+---
+
+<ToolLayout slug="case-converter" howToUse={howToUse} faq={faq}>
+  <CaseConverter client:load />
+</ToolLayout>

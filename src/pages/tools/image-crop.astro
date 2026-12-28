@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ImageCrop from '../../components/tools/ImageCrop';
+
+const howToUse = [
+  'Choose an image from your device.',
+  'Tap a quick preset like 1:1 Square, 16:9 Wide, 4:3 Standard, or 9:16 Story—or type exact X, Y, Width, and Height values.',
+  'Tap Crop image to see the result, then Download PNG.',
+];
+
+const faq = [
+  {
+    question: 'What do Start X and Start Y mean?',
+    answer: 'They set how many pixels from the left (X) and top (Y) edges the crop rectangle begins.',
+  },
+  {
+    question: 'Why does it save as PNG?',
+    answer: 'PNG preserves full sharpness and transparency without adding extra compression artifacts.',
+  },
+  {
+    question: 'Are my photos uploaded?',
+    answer: 'No. Everything runs locally on your device.',
+  },
+];
+---
+
+<ToolLayout slug="image-crop" howToUse={howToUse} faq={faq}>
+  <ImageCrop client:load />
+</ToolLayout>

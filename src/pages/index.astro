@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SearchIsland from '../components/SearchIsland';
+import HomeToolLists from '../components/HomeToolLists';
+import FavoriteButton from '../components/FavoriteButton';
+import ToolIcon from '../components/ToolIcon';
+import { SITE } from '../config/site';
+import { CATEGORIES } from '../data/categories';
+import {
+  TOOLS,
+  getActiveCategories,
+  getCategoryHref,
+  getPopularTools,
+  getToolHref,
+} from '../data/tools';
+
+const activeCategories = getActiveCategories();
+const popularTools = getPopularTools();
+---
+
+<BaseLayout>
+  <!-- Hero with large mobile-first search -->
+  <section class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center space-y-5">
+      <p class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+        Free · No sign-up · Works on your phone
+      </p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        Simple online tools for everyday tasks
+      </h1>
+      <p class="text-base sm:text-xl text-slate-700 dark:text-slate-300 max-w-2xl mx-auto">
+        Pick a tool below or search for what you need. Everything runs right in your browser so your files stay private.
+      </p>
+      <div class="pt-2">
+        <SearchIsland client:load tools={TOOLS} categories={CATEGORIES} variant="hero" />
+      </div>
+    </div>
+  </section>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+    <!-- Favourites & Recently Used (localStorage) -->
+    <HomeToolLists client:load tools={TOOLS} />
+
+    <!-- Popular Tools -->
+    <section aria-labelledby="popular-heading" class="space-y-5">
+      <div>
+        <h2 id="popular-heading" class="text-2xl font-bold text-slate-900 dark:text-white">
+          Popular tools
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Quick shortcuts to the tools people use most.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {popularTools.map((tool) => (
+          <div class="flex items-start justify-between gap-3 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-400 dark:hover:border-emerald-600 transition">
+            <a href={getToolHref(tool.slug)} class="flex items-start gap-4 min-w-0 flex-1">
+              <span class="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 shrink-0">
+                <ToolIcon name={tool.icon} className="w-5 h-5" />
+              </span>
+              <span class="min-w-0">
+                <span class="block font-bold text-slate-900 dark:text-slate-100">{tool.name}</span>
+                <span class="block text-sm text-slate-600 dark:text-slate-400 mt-1">
+                  {tool.description}
+                </span>
+              </span>
+            </a>
+            <FavoriteButton client:load slug={tool.slug} name={tool.name} />
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Category Cards -->
+    <section aria-labelledby="categories-heading" class="space-y-5">
+      <div>
+        <h2 id="categories-heading" class="text-2xl font-bold text-slate-900 dark:text-white">
+          Browse by category
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
+          Grouped into simple folders so you can find what you need fast.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {activeCategories.map((category) => (
+          <a
+            href={getCategoryHref(category.slug)}
+            class="group p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-400 dark:hover:border-emerald-600 transition"
+          >
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
+              <ToolIcon name={category.icon} className="w-6 h-6" />
+            </span>
+            <h3 class="mt-4 text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition">
+              {category.name}
+            </h3>
+            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">{category.description}</p>
+            <p class="mt-4 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+              {category.count} {category.count === 1 ? 'tool' : 'tools'} &rarr;
+            </p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

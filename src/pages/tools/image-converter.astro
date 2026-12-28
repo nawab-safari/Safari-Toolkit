@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ImageConverter from '../../components/tools/ImageConverter';
+
+const howToUse = [
+  'Choose any JPG, PNG, or WebP image from your device.',
+  'Select the new format you want from the Convert to dropdown.',
+  'Tap Convert, then tap Download to save the new file.',
+];
+
+const faq = [
+  {
+    question: 'Should I choose WebP, PNG, or JPG?',
+    answer: 'Pick WebP for the smallest websites/sharing files, PNG for logos or transparent backgrounds, and JPG for universal photo support.',
+  },
+  {
+    question: 'What happens to transparency when converting PNG to JPG?',
+    answer: 'JPG does not support transparency, so transparent areas are filled with a clean white background.',
+  },
+  {
+    question: 'Is there any server upload?',
+    answer: 'No. The conversion happens completely in your browser.',
+  },
+];
+---
+
+<ToolLayout slug="image-converter" howToUse={howToUse} faq={faq}>
+  <ImageConverter client:load />
+</ToolLayout>

@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import QrScanner from '../../components/tools/QrScanner';
+
+const howToUse = [
+  'Tap Scan with camera to open your phone or laptop camera and point it at a QR code.',
+  'Or tap Upload QR image (or drag and drop a photo) to read a QR code saved on your device.',
+  'Read the decoded text below. If it is a website link, you can tap Open link in new tab.',
+  'Use Copy or Download to save the result.',
+];
+
+const faq = [
+  {
+    question: 'Are my photos or camera feed uploaded anywhere?',
+    answer: 'No. All scanning happens right inside your browser on your own device.',
+  },
+  {
+    question: 'Why did my camera not open?',
+    answer: 'Make sure you allowed camera permission in your browser. If your device has no camera, use Upload QR image instead.',
+  },
+  {
+    question: 'What if the scanner says no QR code was found?',
+    answer: 'Try taking a brighter, sharper photo with the entire square QR code visible and flat.',
+  },
+];
+---
+
+<ToolLayout slug="qr-scanner" howToUse={howToUse} faq={faq}>
+  <QrScanner client:load />
+</ToolLayout>

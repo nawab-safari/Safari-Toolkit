@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title="Privacy Policy" description={`Privacy policy for ${SITE.name}.`}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Privacy Policy</h1>
+    <p class="text-sm text-slate-500">Last updated: December 28, 2026</p>
+    <p class="text-slate-700 leading-relaxed">
+      {SITE.name} is built to respect your privacy. Our tools process input directly in your web browser,
+      which means your text, files, and inputs are not uploaded to or stored on our servers.
+    </p>
+    <h2 class="text-xl font-bold text-slate-900">Information We Collect</h2>
+    <p class="text-slate-700 leading-relaxed">
+      We do not require accounts and do not collect personal information to use the tools on this site.
+      If you contact us by email, we will use your email address solely to respond to your inquiry.
+    </p>
+    <h2 class="text-xl font-bold text-slate-900">Contact</h2>
+    <p class="text-slate-700 leading-relaxed">
+      For privacy-related questions, contact {SITE.developer} at{' '}
+      <a href={`mailto:${SITE.contactEmail}`} class="text-emerald-700 hover:underline">
+        {SITE.contactEmail}
+      </a>.
+    </p>
+  </article>
+</BaseLayout>

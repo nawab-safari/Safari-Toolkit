@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title="Terms of Service" description={`Terms of service for ${SITE.name}.`}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Terms of Service</h1>
+    <p class="text-sm text-slate-500">Last updated: December 28, 2026</p>
+    <p class="text-slate-700 leading-relaxed">
+      By using {SITE.name}, you agree to use the tools provided on this website lawfully and at your own
+      discretion.
+    </p>
+    <h2 class="text-xl font-bold text-slate-900">No Warranty</h2>
+    <p class="text-slate-700 leading-relaxed">
+      All tools are provided &ldquo;as is&rdquo; without warranties of any kind. While we strive for accuracy,
+      {SITE.developer} is not liable for any errors or outcomes resulting from the use of these tools.
+    </p>
+    <h2 class="text-xl font-bold text-slate-900">Changes</h2>
+    <p class="text-slate-700 leading-relaxed">
+      We may update these terms as new tools and features are added to {SITE.name}.
+    </p>
+  </article>
+</BaseLayout>
