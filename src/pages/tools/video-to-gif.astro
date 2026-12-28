@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import VideoToGif from '../../components/tools/VideoToGif';
+
+const howToUse = [
+  'Choose a short video clip from your device.',
+  'Pick how many evenly spaced frames you want to capture.',
+  'Tap Capture frames, then save any individual frame as a PNG image.',
+];
+
+const faq = [
+  {
+    question: 'Are my videos uploaded?',
+    answer: 'No. Frame extraction runs completely in your browser using HTML5 video and canvas.',
+  },
+  {
+    question: 'Does it create an animated GIF file directly?',
+    answer: 'To stay lightweight in the browser, this tool extracts crisp PNG frames locally without heavy server-side FFmpeg encoding.',
+  },
+];
+---
+
+<ToolLayout slug="video-to-gif" howToUse={howToUse} faq={faq}>
+  <VideoToGif client:load />
+</ToolLayout>

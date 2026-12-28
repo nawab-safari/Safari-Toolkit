@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import WordCounter from '../../components/tools/WordCounter';
+
+const howToUse = [
+  'Type or paste your text into the editor box above.',
+  'View your live word, character, sentence, paragraph, and reading time counts immediately.',
+  'Use the Copy text button to copy your content, or Clear to start over.',
+];
+
+const faq = [
+  {
+    question: 'Is my text uploaded to a server?',
+    answer: 'No. Everything runs locally in your browser. Your text never leaves your device.',
+  },
+  {
+    question: 'How is reading time calculated?',
+    answer: 'Reading time is estimated using an average reading speed of 200 words per minute.',
+  },
+  {
+    question: 'Does it count characters with and without spaces?',
+    answer: 'Yes. Both totals are displayed side by side and update automatically as you type.',
+  },
+];
+---
+
+<ToolLayout slug="word-counter" howToUse={howToUse} faq={faq}>
+  <WordCounter client:load />
+</ToolLayout>

@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config/site';
+import { TOOLS, getActiveCategories, getCategoryHref } from '../data/tools';
+import { CATEGORIES } from '../data/categories';
+import SearchIsland from '../components/SearchIsland';
+import ThemeToggle from '../components/ThemeToggle';
+
+interface Props {
+  title?: string;
+  description?: string;
+  schema?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description = SITE.description,
+  schema,
+} = Astro.props;
+
+const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href;
+const activeCategories = getActiveCategories();
+const year = new Date().getFullYear();
+const defaultSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+};
+const jsonLd = schema ?? defaultSchema;
+---
+
+<!doctype html>
+<html lang={SITE.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {SITE.cloudflareAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: SITE.cloudflareAnalyticsToken })}
+      />
+    )}
+    <title>{pageTitle}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-xl focus:bg-emerald-600 focus:text-white focus:font-semibold"
+    >
+      Skip to main content
+    </a>
+
+    <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-5 min-w-0">
+          <a href="/" class="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white text-lg shrink-0 min-h-[44px]">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">
+              ST
+            </span>
+            <span class="truncate">{SITE.name}</span>
+          </a>
+
+          <nav aria-label="Categories" class="hidden md:flex items-center gap-1">
+            {activeCategories.map((category) => (
+              <a
+                href={getCategoryHref(category.slug)}
+                class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              >
+                {category.name}
+              </a>
+            ))}
+            <a
+              href="/about"
+              class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            >
+              About
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="hidden sm:block w-56 lg:w-64">
+            <SearchIsland client:load tools={TOOLS} categories={CATEGORIES} variant="header" />
+          </div>
+          <ThemeToggle client:load />
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div>
+            <p class="font-bold text-slate-900 dark:text-white">{SITE.name}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">{SITE.tagline}</p>
+          </div>
+
+          <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+            <a href="/about" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">About</a>
+            <a href="/contact" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Contact</a>
+            <a href="/privacy-policy" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Privacy Policy</a>
+            <a href="/terms" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Terms</a>
+          </nav>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-slate-600 dark:text-slate-400">
+          <p>&copy; {year} {SITE.name}. All rights reserved.</p>
+          <p class="font-semibold text-slate-800 dark:text-slate-200">{SITE.developer}</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

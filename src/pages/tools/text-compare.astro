@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import TextCompare from '../../components/tools/TextCompare';
+
+const howToUse = [
+  'Paste the first version into Original text.',
+  'Paste the second version into Updated text.',
+  'Review the highlighted table below: green shows added lines, red shows removed lines, and yellow shows changed lines.',
+  'Use Copy differences or Download diff to save just the lines that changed.',
+];
+
+const faq = [
+  {
+    question: 'How are the two texts compared?',
+    answer: 'They are compared line by line, matching line 1 with line 1, line 2 with line 2, and so on.',
+  },
+  {
+    question: 'What do the row colors mean?',
+    answer: 'Green means a line was added in the updated version, red means it was removed, and yellow means the line text changed.',
+  },
+  {
+    question: 'Is my text kept private?',
+    answer: 'Yes. The comparison runs entirely inside your browser with no server uploads.',
+  },
+];
+---
+
+<ToolLayout slug="text-compare" howToUse={howToUse} faq={faq}>
+  <TextCompare client:load />
+</ToolLayout>

@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import IpLookup from '../../components/tools/IpLookup';
+
+const howToUse = ['Enter an IPv4 or IPv6 address.', 'Tap Lookup to query /api/ip-lookup without exposing any API keys to the browser.'];
+const faq = [{ question: 'Where is the API key stored?', answer: 'In the server-side IPINFO_TOKEN environment variable inside api/ip-lookup.ts.' }];
+---
+<ToolLayout slug="ip-lookup" howToUse={howToUse} faq={faq}>
+  <IpLookup client:load />
+</ToolLayout>

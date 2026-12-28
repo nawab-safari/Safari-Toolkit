@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import Base64Tool from '../../components/tools/Base64Tool';
+
+const howToUse = [
+  'Type or paste your input into the top box.',
+  'Tap Encode to Base64 to convert plain text into Base64, or Decode from Base64 to turn it back.',
+  'Use Copy or Download to save the output.',
+];
+
+const faq = [
+  {
+    question: 'Is Base64 encryption?',
+    answer: 'No. Base64 is only an encoding format for safe text transfer. Anyone can decode it—do not use it to hide passwords or secrets.',
+  },
+  {
+    question: 'Does it support emojis and non-English text?',
+    answer: 'Yes. It uses UTF-8 encoding so emojis and international characters round-trip cleanly.',
+  },
+  {
+    question: 'Why did decoding fail?',
+    answer: 'Base64 text only uses letters, numbers, +, /, and optional = padding. Check for missing characters or spaces.',
+  },
+];
+---
+
+<ToolLayout slug="base64" howToUse={howToUse} faq={faq}>
+  <Base64Tool client:load />
+</ToolLayout>

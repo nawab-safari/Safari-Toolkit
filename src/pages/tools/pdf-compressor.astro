@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import PdfCompressor from '../../components/tools/PdfCompressor';
+
+const howToUse = [
+  'Choose a PDF file from your device.',
+  'Wait a moment while the tool strips metadata and optimizes object streams locally.',
+  'Compare the original and optimized file sizes, then tap Download PDF.',
+];
+
+const faq = [
+  {
+    question: 'Does this upload my PDF to a server?',
+    answer: 'No. Everything runs locally in your browser using pdf-lib.',
+  },
+  {
+    question: 'Why did a scanned PDF not shrink much?',
+    answer: 'Browser-only optimization cleans PDF structure and metadata. Heavy image re-compression requires server-side tools such as Ghostscript.',
+  },
+];
+---
+
+<ToolLayout slug="pdf-compressor" howToUse={howToUse} faq={faq}>
+  <PdfCompressor client:load />
+</ToolLayout>

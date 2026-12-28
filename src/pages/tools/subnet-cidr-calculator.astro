@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import SubnetCidrCalculator from '../../components/tools/SubnetCidrCalculator';
+
+const howToUse = ['Enter an IPv4 CIDR address such as 192.168.1.0/24.', 'View the network address, broadcast address, subnet mask, usable host count, and range.'];
+const faq = [{ question: 'Are IPv4 prefixes from /0 to /32 supported?', answer: 'Yes, including /31 and /32 edge cases.' }];
+---
+<ToolLayout slug="subnet-cidr-calculator" howToUse={howToUse} faq={faq}>
+  <SubnetCidrCalculator client:load />
+</ToolLayout>

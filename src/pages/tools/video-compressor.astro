@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import VideoCompressor from '../../components/tools/VideoCompressor';
+
+const howToUse = [
+  'Choose a short video file from your device.',
+  'Set your target bitrate (lower bitrate means a smaller file).',
+  'Tap Compress video and wait while it re-encodes in real time, then tap Download WebM.',
+];
+
+const faq = [
+  {
+    question: 'Why does compression take as long as the video duration?',
+    answer: 'Browser-native MediaRecorder re-encodes video in real time so your files never leave your device.',
+  },
+  {
+    question: 'Which browsers work best?',
+    answer: 'Chrome, Edge, and other Chromium-based browsers offer the most reliable WebM recording support.',
+  },
+];
+---
+
+<ToolLayout slug="video-compressor" howToUse={howToUse} faq={faq}>
+  <VideoCompressor client:load />
+</ToolLayout>

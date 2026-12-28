@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import DuplicateLineRemover from '../../components/tools/DuplicateLineRemover';
+
+const howToUse = [
+  'Paste your list into the left box with one item per line.',
+  'Toggle options like Ignore UPPER/lower case, Trim spaces, Remove empty lines, or Sort A–Z.',
+  'Your cleaned list updates immediately on the right—tap Copy or Download when ready.',
+];
+
+const faq = [
+  {
+    question: 'Does it keep the original order of my list?',
+    answer: 'Yes. By default, the first occurrence of each line stays in its original order unless you turn on Sort A–Z.',
+  },
+  {
+    question: 'What does Ignore UPPER/lower case do?',
+    answer: 'When enabled, lines like "Apple" and "apple" are treated as duplicates and only the first one is kept.',
+  },
+  {
+    question: 'Can I use this for email lists or tags?',
+    answer: 'Yes. As long as each item is on its own line, it cleans duplicates right away without uploading your list.',
+  },
+];
+---
+
+<ToolLayout slug="duplicate-line-remover" howToUse={howToUse} faq={faq}>
+  <DuplicateLineRemover client:load />
+</ToolLayout>

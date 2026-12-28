@@ -1,0 +1,30 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import JwtDecoder from '../../components/tools/JwtDecoder';
+
+const howToUse = [
+  'Paste a JWT token (the three dot-separated parts) into the box above.',
+  'Inspect the decoded Header and Payload JSON immediately.',
+  'If the payload contains an exp claim, you will see whether the token is valid or expired.',
+  'Tap Copy or Download to save the decoded text.',
+];
+
+const faq = [
+  {
+    question: 'Does this tool send my JWT to a server?',
+    answer: 'No. Decoding happens completely inside your browser so your tokens remain private.',
+  },
+  {
+    question: 'Does it verify the JWT signature?',
+    answer: 'No. This tool only decodes the Header and Payload so you can inspect them. Always verify signatures on your server.',
+  },
+  {
+    question: 'Why does it say a JWT must have 3 parts?',
+    answer: 'Standard JWTs always consist of header, payload, and signature separated by two dots (.).',
+  },
+];
+---
+
+<ToolLayout slug="jwt-decoder" howToUse={howToUse} faq={faq}>
+  <JwtDecoder client:load />
+</ToolLayout>

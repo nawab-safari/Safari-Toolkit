@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import EverydayCalculator from '../../components/tools/EverydayCalculator';
+
+const howToUse = [
+  'Choose a tab: Units, Percentage, or Age.',
+  'Enter your numbers or date of birth.',
+  'Your answer updates automatically right below.',
+];
+
+const faq = [
+  {
+    question: 'Which unit conversions are included?',
+    answer: 'Kilometers to miles, kilograms to pounds, and Celsius to Fahrenheit.',
+  },
+  {
+    question: 'Is my date of birth saved anywhere?',
+    answer: 'No. Everything is calculated locally in your browser and never stored.',
+  },
+];
+---
+
+<ToolLayout slug="calculator" howToUse={howToUse} faq={faq}>
+  <EverydayCalculator client:load />
+</ToolLayout>

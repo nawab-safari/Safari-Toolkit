@@ -1,0 +1,29 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ImageResize from '../../components/tools/ImageResize';
+
+const howToUse = [
+  'Choose an image file from your device.',
+  'Enter your desired Width or Height in pixels. Keep Lock aspect ratio checked so the image does not stretch.',
+  'Tap Resize image, inspect the preview, and tap Download image.',
+];
+
+const faq = [
+  {
+    question: 'What does Lock aspect ratio do?',
+    answer: 'It automatically updates the height when you change the width (and vice versa) so your photo keeps its natural shape.',
+  },
+  {
+    question: 'Will resizing reduce file size too?',
+    answer: 'Yes. Making an image smaller in pixels usually reduces its file size as well.',
+  },
+  {
+    question: 'Does my image stay private?',
+    answer: 'Yes. All resizing runs locally in your browser using the Canvas API.',
+  },
+];
+---
+
+<ToolLayout slug="image-resize" howToUse={howToUse} faq={faq}>
+  <ImageResize client:load />
+</ToolLayout>

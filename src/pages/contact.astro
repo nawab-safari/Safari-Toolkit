@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout title="Contact" description={`Contact the ${SITE.name} team.`}>
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12 space-y-6">
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">Contact</h1>
+    <p class="text-slate-700 leading-relaxed">
+      Have a question, found a bug, or want to suggest a new tool? Reach out to {SITE.developer}.
+    </p>
+    <div class="rounded-2xl border border-slate-200 bg-white p-6 space-y-2">
+      <p class="text-sm font-medium text-slate-500">Email</p>
+      <a
+        href={`mailto:${SITE.contactEmail}`}
+        class="text-lg font-semibold text-emerald-700 hover:underline"
+      >
+        {SITE.contactEmail}
+      </a>
+    </div>
+  </article>
+</BaseLayout>

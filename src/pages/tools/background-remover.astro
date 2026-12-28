@@ -1,0 +1,25 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import BackgroundRemover from '../../components/tools/BackgroundRemover';
+
+const howToUse = [
+  'Choose an image with a solid-color background (such as white or green).',
+  'Pick the background color to remove and adjust the Tolerance slider.',
+  'Check the checkerboard transparency preview, then tap Download PNG.',
+];
+
+const faq = [
+  {
+    question: 'Is this an AI background remover?',
+    answer: 'No. To stay fast and 100% client-side with zero uploads, this tool uses color-key transparency that works best on solid backgrounds.',
+  },
+  {
+    question: 'Why does it export as PNG?',
+    answer: 'PNG supports transparent backgrounds so you can place the cutout over any other image or color.',
+  },
+];
+---
+
+<ToolLayout slug="background-remover" howToUse={howToUse} faq={faq}>
+  <BackgroundRemover client:load />
+</ToolLayout>
