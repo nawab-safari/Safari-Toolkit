@@ -1,10 +1,9 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../config/site';
-import { TOOLS, getActiveCategories, getCategoryHref } from '../data/tools';
+import { TOOLS } from '../data/tools';
 import { CATEGORIES } from '../data/categories';
-import SearchIsland from '../components/SearchIsland';
-import ThemeToggle from '../components/ThemeToggle';
+import Navbar from '../components/Navbar';
 
 interface Props {
   title?: string;
@@ -20,7 +19,6 @@ const {
 
 const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
 const canonicalUrl = new URL(Astro.url.pathname, SITE.url).href;
-const activeCategories = getActiveCategories();
 const year = new Date().getFullYear();
 const defaultSchema = {
   '@context': 'https://schema.org',
@@ -57,6 +55,25 @@ const jsonLd = schema ?? defaultSchema;
       />
     )}
     <title>{pageTitle}</title>
+
+    <!--
+      ================================================================
+      GOOGLE TAGS (Analytics / Tag Manager / Search Console)
+      Paste your Google tag snippet(s) right below this comment.
+      Because this is the shared layout, tags added here automatically
+      appear in the built dist/index.html AND every tool page.
+      ================================================================
+    -->
+    <!-- Google tag (gtag.js) example:
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+
     <script is:inline>
       (() => {
         try {
@@ -77,42 +94,7 @@ const jsonLd = schema ?? defaultSchema;
       Skip to main content
     </a>
 
-    <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-5 min-w-0">
-          <a href="/" class="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white text-lg shrink-0 min-h-[44px]">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">
-              ST
-            </span>
-            <span class="truncate">{SITE.name}</span>
-          </a>
-
-          <nav aria-label="Categories" class="hidden md:flex items-center gap-1">
-            {activeCategories.map((category) => (
-              <a
-                href={getCategoryHref(category.slug)}
-                class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-              >
-                {category.name}
-              </a>
-            ))}
-            <a
-              href="/about"
-              class="px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
-            >
-              About
-            </a>
-          </nav>
-        </div>
-
-        <div class="flex items-center gap-2.5">
-          <div class="hidden sm:block w-56 lg:w-64">
-            <SearchIsland client:load tools={TOOLS} categories={CATEGORIES} variant="header" />
-          </div>
-          <ThemeToggle client:load />
-        </div>
-      </div>
-    </header>
+    <Navbar client:load siteName={SITE.name} tools={TOOLS} categories={CATEGORIES} />
 
     <main id="main-content" class="flex-1">
       <slot />
@@ -127,6 +109,7 @@ const jsonLd = schema ?? defaultSchema;
           </div>
 
           <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium text-slate-700 dark:text-slate-300">
+            <a href="/tools" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">All Tools</a>
             <a href="/about" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">About</a>
             <a href="/contact" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Contact</a>
             <a href="/privacy-policy" class="hover:text-emerald-700 dark:hover:text-emerald-400 transition">Privacy Policy</a>
