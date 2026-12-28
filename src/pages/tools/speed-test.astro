@@ -2,9 +2,24 @@
 import ToolLayout from '../../layouts/ToolLayout.astro';
 import SpeedTest from '../../components/tools/SpeedTest';
 
-const howToUse = ['Tap Start speed test to measure approximate latency and download speed against the current host.'];
-const faq = [{ question: 'Is this as accurate as a multi-server speed test?', answer: 'It gives a quick local estimate. For multi-region throughput testing on production, pair it with @cloudflare/speedtest.' }];
+const howToUse = [
+  'Tap Start real speed test to connect to Cloudflare’s global edge network.',
+  'Wait a few seconds while real latency, jitter, download speed, and upload speed are measured.',
+  'Tap Run test again anytime to re-check your connection.',
+];
+
+const faq = [
+  {
+    question: 'Is this a real speed test or a simulation?',
+    answer: 'It is a real speed test powered by the official @cloudflare/speedtest library, measuring actual download, upload, ping, and jitter against Cloudflare’s edge servers.',
+  },
+  {
+    question: 'Why might the test fail or be blocked?',
+    answer: 'Strict privacy extensions, firewalls, or corporate networks can sometimes block requests to speed.cloudflare.com.',
+  },
+];
 ---
+
 <ToolLayout slug="speed-test" howToUse={howToUse} faq={faq}>
   <SpeedTest client:load />
 </ToolLayout>
