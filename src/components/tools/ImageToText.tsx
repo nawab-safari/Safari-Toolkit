@@ -5,6 +5,7 @@ import { downloadBlob } from '../../lib/files';
 
 export default function ImageToText() {
   const [file, setFile] = useState<File | null>(null);
+  const [lang, setLang] = useState<'eng' | 'urd' | 'eng+urd'>('eng');
   const [text, setText] = useState('');
   const [progress, setProgress] = useState(0);
   const [status, setStatus] = useState('');
@@ -30,7 +31,7 @@ export default function ImageToText() {
     setIsLoading(true);
     try {
       const Tesseract = await import('tesseract.js');
-      const result = await Tesseract.recognize(target, 'eng', {
+      const result = await Tesseract.recognize(target, lang, {
         logger: (m) => {
           if (typeof m.progress === 'number') setProgress(Math.round(m.progress * 100));
           if (m.status) setStatus(m.status);
@@ -50,6 +51,20 @@ export default function ImageToText() {
 
   return (
     <div className="space-y-5">
+      <div>
+        <label htmlFor="ocr-lang" className="block text-sm font-semibold mb-1.5">Language</label>
+        <select
+          id="ocr-lang"
+          value={lang}
+          onChange={(e) => setLang(e.target.value as 'eng' | 'urd' | 'eng+urd')}
+          className="w-full sm:w-64 min-h-[46px] rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 font-semibold"
+        >
+          <option value="eng">English</option>
+          <option value="urd">Urdu (اردو)</option>
+          <option value="eng+urd">English + Urdu</option>
+        </select>
+      </div>
+
       <div className="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 p-6 text-center">
         <input
           ref={fileInputRef}

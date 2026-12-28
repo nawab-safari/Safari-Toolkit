@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import UrlEncoder from '../../components/tools/UrlEncoder';
+
+const howToUse = ["Paste text or a URL and click Encode or Decode."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="url-encoder" howToUse={howToUse} faq={faq}>
+  <UrlEncoder client:load />
+</ToolLayout>

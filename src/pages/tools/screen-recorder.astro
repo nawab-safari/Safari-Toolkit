@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ScreenRecorder from '../../components/tools/ScreenRecorder';
+
+const howToUse = ["Click Start Recording to grant screen-share permission, then stop and download the WebM video."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="screen-recorder" howToUse={howToUse} faq={faq}>
+  <ScreenRecorder client:load />
+</ToolLayout>

@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import PassportPhotoMaker from '../../components/tools/PassportPhotoMaker';
+
+const howToUse = ["Upload a portrait photo, pick a country size, adjust framing, and download a single photo or printable sheet."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="passport-photo-maker" howToUse={howToUse} faq={faq}>
+  <PassportPhotoMaker client:load />
+</ToolLayout>

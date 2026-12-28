@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ExifViewer from '../../components/tools/ExifViewer';
+
+const howToUse = ["Select an image to inspect camera, lens, date, and GPS metadata stored inside the file."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="exif-viewer" howToUse={howToUse} faq={faq}>
+  <ExifViewer client:load />
+</ToolLayout>

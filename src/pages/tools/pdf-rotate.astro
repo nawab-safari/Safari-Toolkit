@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import PdfRotate from '../../components/tools/PdfRotate';
+
+const howToUse = ["Upload a PDF, choose 90°, 180°, or 270° rotation, and download the rotated PDF."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="pdf-rotate" howToUse={howToUse} faq={faq}>
+  <PdfRotate client:load />
+</ToolLayout>

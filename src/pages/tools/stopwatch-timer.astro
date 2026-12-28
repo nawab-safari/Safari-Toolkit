@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import StopwatchTimer from '../../components/tools/StopwatchTimer';
+
+const howToUse = ["Switch between Stopwatch and Countdown Timer, then click Start, Pause, or Reset."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="stopwatch-timer" howToUse={howToUse} faq={faq}>
+  <StopwatchTimer client:load />
+</ToolLayout>

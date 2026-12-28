@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import VoiceRecorder from '../../components/tools/VoiceRecorder';
+
+const howToUse = ["Click Start Recording to grant microphone permission, record audio, and download the file."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="voice-recorder" howToUse={howToUse} faq={faq}>
+  <VoiceRecorder client:load />
+</ToolLayout>

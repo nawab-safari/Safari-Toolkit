@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ImageColorPicker from '../../components/tools/ImageColorPicker';
+
+const howToUse = ["Upload an image and click anywhere on it to copy HEX and RGB colour codes."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="image-color-picker" howToUse={howToUse} faq={faq}>
+  <ImageColorPicker client:load />
+</ToolLayout>

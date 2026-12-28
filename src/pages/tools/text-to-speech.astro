@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import TextToSpeech from '../../components/tools/TextToSpeech';
+
+const howToUse = ["Enter text, pick a voice and speed, and click Speak to read it aloud with SpeechSynthesis."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="text-to-speech" howToUse={howToUse} faq={faq}>
+  <TextToSpeech client:load />
+</ToolLayout>

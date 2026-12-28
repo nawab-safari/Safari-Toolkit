@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import DeadPixelTest from '../../components/tools/DeadPixelTest';
+
+const howToUse = ["Click Start Fullscreen Test to cycle through solid colours and spot dead or stuck pixels."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="dead-pixel-test" howToUse={howToUse} faq={faq}>
+  <DeadPixelTest client:load />
+</ToolLayout>

@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import CronExplainer from '../../components/tools/CronExplainer';
+
+const howToUse = ["Type a cron expression to see a plain-English explanation immediately."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="cron-explainer" howToUse={howToUse} faq={faq}>
+  <CronExplainer client:load />
+</ToolLayout>

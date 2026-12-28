@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import ExifRemover from '../../components/tools/ExifRemover';
+
+const howToUse = ["Upload a photo and redraw it on Canvas to strip all EXIF and GPS metadata before downloading."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="exif-remover" howToUse={howToUse} faq={faq}>
+  <ExifRemover client:load />
+</ToolLayout>
