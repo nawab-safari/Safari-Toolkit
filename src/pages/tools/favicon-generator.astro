@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import FaviconGenerator from '../../components/tools/FaviconGenerator';
+
+const howToUse = ["Upload a square image or logo to generate PNG favicon sizes ready for your website."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="favicon-generator" howToUse={howToUse} faq={faq}>
+  <FaviconGenerator client:load />
+</ToolLayout>

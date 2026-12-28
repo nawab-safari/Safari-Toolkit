@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import KeyboardTester from '../../components/tools/KeyboardTester';
+
+const howToUse = ["Press any key on your keyboard to see its name, code, and keyCode recorded live."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="keyboard-tester" howToUse={howToUse} faq={faq}>
+  <KeyboardTester client:load />
+</ToolLayout>

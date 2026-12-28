@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import UnixTimestamp from '../../components/tools/UnixTimestamp';
+
+const howToUse = ["Enter a Unix timestamp to view UTC, local, and ISO dates, or pick a date to get its epoch value."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="unix-timestamp" howToUse={howToUse} faq={faq}>
+  <UnixTimestamp client:load />
+</ToolLayout>

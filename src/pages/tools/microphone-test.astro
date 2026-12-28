@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import MicrophoneTest from '../../components/tools/MicrophoneTest';
+
+const howToUse = ["Click Start Microphone Test to grant microphone permission and check your live audio level meter."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="microphone-test" howToUse={howToUse} faq={faq}>
+  <MicrophoneTest client:load />
+</ToolLayout>

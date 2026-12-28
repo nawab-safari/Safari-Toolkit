@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import RandomNamePicker from '../../components/tools/RandomNamePicker';
+
+const howToUse = ["Paste one name per line and click Pick Random Name to select a winner."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="random-name-picker" howToUse={howToUse} faq={faq}>
+  <RandomNamePicker client:load />
+</ToolLayout>

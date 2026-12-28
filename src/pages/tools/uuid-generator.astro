@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import UuidGenerator from '../../components/tools/UuidGenerator';
+
+const howToUse = ["Choose how many random v4 UUIDs you need and generate them with crypto.randomUUID."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="uuid-generator" howToUse={howToUse} faq={faq}>
+  <UuidGenerator client:load />
+</ToolLayout>

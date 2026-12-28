@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import CssGradientGenerator from '../../components/tools/CssGradientGenerator';
+
+const howToUse = ["Pick start and end colours, adjust the angle, and copy the generated CSS linear-gradient rule."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="css-gradient-generator" howToUse={howToUse} faq={faq}>
+  <CssGradientGenerator client:load />
+</ToolLayout>

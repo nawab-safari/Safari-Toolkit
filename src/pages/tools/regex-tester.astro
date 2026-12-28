@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import RegexTester from '../../components/tools/RegexTester';
+
+const howToUse = ["Enter a regular expression pattern, flags, and test text to run matches safely in a Web Worker with a timeout."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="regex-tester" howToUse={howToUse} faq={faq}>
+  <RegexTester client:load />
+</ToolLayout>

@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import WebcamTest from '../../components/tools/WebcamTest';
+
+const howToUse = ["Click Start Camera to grant camera permission and preview your webcam feed and resolution."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="webcam-test" howToUse={howToUse} faq={faq}>
+  <WebcamTest client:load />
+</ToolLayout>

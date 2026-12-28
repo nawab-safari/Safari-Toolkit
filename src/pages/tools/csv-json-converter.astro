@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import CsvJsonConverter from '../../components/tools/CsvJsonConverter';
+
+const howToUse = ["Paste CSV or JSON and convert between the two formats locally."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="csv-json-converter" howToUse={howToUse} faq={faq}>
+  <CsvJsonConverter client:load />
+</ToolLayout>

@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import YamlJsonConverter from '../../components/tools/YamlJsonConverter';
+
+const howToUse = ["Paste YAML or JSON and convert between the two formats locally."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="yaml-json-converter" howToUse={howToUse} faq={faq}>
+  <YamlJsonConverter client:load />
+</ToolLayout>

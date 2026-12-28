@@ -1,0 +1,10 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import DateDifferenceCalculator from '../../components/tools/DateDifferenceCalculator';
+
+const howToUse = ["Pick a start date and an end date to calculate the difference in days, weeks, hours, and years."];
+const faq = [{ question: 'Does this tool upload my data?', answer: 'No. Everything runs locally inside your browser.' }];
+---
+<ToolLayout slug="date-difference-calculator" howToUse={howToUse} faq={faq}>
+  <DateDifferenceCalculator client:load />
+</ToolLayout>
